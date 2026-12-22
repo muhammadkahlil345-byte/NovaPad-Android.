@@ -25,9 +25,12 @@ jobs:
         run: |
           unzip -q NovaPad-Android-root.zip -d project
 
+      - name: Enable AndroidX
+        run: echo "android.useAndroidX=true" >> project/gradle.properties
+        
       - name: Build APK
         run: gradle -p project assembleDebug
-
+      
       - uses: actions/upload-artifact@v4
         with:
           name: NovaPad-APK
